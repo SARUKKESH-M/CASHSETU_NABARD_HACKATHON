@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CashSetu — Cash Flow Prediction & Early-Warning System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">CS</div>
+    <div>
+      <div class="brand-name">CashSetu</div>
+      <div class="brand-tag">Cash Flow Prediction &amp; Early-Warning System for Rural Micro Enterprises</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="officer">Field Officer Dashboard</button>
+    <button class="tab-btn" data-view="enterprise">Enterprise App</button>
+  </nav>
+  <div class="lang-select">
+    <select id="langSelect">
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ================= FIELD OFFICER DASHBOARD ================= -->
+  <section id="view-officer" class="view active">
+
+    <div class="summary-cards" id="summaryCards">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="panel-row">
+      <div class="panel enterprise-list-panel">
+        <div class="panel-header">
+          <h2>Portfolio — sorted by risk</h2>
+          <span class="hint">Click an enterprise to see full profile</span>
+        </div>
+        <table class="ent-table" id="entTable">
+          <thead>
+            <tr>
+              <th>Risk</th><th>Name</th><th>Sector</th><th>Village</th><th>Score</th><th>Loan O/S</th>
+            </tr>
+          </thead>
+          <tbody id="entTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel detail-panel" id="detailPanel">
+        <div class="empty-state">Select an enterprise from the list to view its profile, forecast and risk breakdown.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ENTERPRISE APP (SELF-VIEW) ================= -->
+  <section id="view-enterprise" class="view">
+    <div class="panel-row">
+      <div class="panel" style="flex:1">
+        <div class="panel-header">
+          <h2>My Business</h2>
+        </div>
+        <div id="entSelfSelect" class="ent-picker"></div>
+        <div id="entSelfDetail"></div>
+      </div>
+    </div>
+
+    <div class="panel onboard-panel">
+      <div class="panel-header"><h2>Onboard a New Enterprise (voice / manual entry demo)</h2></div>
+      <form id="onboardForm" class="onboard-form">
+        <input type="text" id="ob_name" placeholder="Business name" required>
+        <select id="ob_sector" required>
+          <option value="">Select sector</option>
+        </select>
+        <input type="text" id="ob_village" placeholder="Village / Town" required>
+        <input type="number" id="ob_base" placeholder="Typical weekly income (₹)" required min="1000">
+        <button type="submit">Onboard &amp; Generate Forecast</button>
+      </form>
+      <div id="onboardResult"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  CashSetu — NABARD Hackathon @ GFF 2026 · Prototype uses simulated/mock data per hackathon constraints · Team: Sarukkesh M &amp; Shankar M, BIT Sathyamangalam
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
